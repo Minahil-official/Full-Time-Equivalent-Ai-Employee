@@ -1,0 +1,4 @@
+# Core (filesystem watcher)
+watchdog>=4.0.0
+
+# Optional: pip install -r requirements-gmail.txt

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "ai-employee-email": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "tsx",
+        "../mcp-servers/email-mcp/src/index.ts"
+      ],
+      "env": {
+        "AI_EMPLOYEE_VAULT": "REPLACE_WITH_ABSOLUTE_PATH_TO_THIS_VAULT",
+        "SMTP_HOST": "smtp.example.com",
+        "SMTP_PORT": "587",
+        "SMTP_USER": "you@example.com",
+        "SMTP_PASS": "REPLACE",
+        "EMAIL_FROM": "you@example.com",
+        "EMAIL_REQUIRE_APPROVAL": "true",
+        "DRY_RUN": "true"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets (never commit)
+.env
+**/credentials.json
+**/token.json
+
+# Node (email MCP)
+node_modules/
+mcp-servers/*/node_modules/

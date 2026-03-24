@@ -1,0 +1,11 @@
+# Silver — example cron entries (adjust paths and user).
+# crontab -e
+
+# Watchdog (supervise filesystem watcher) — runs every reboot via @reboot
+@reboot cd /path/to/FTE/watchers && AI_EMPLOYEE_VAULT=/path/to/FTE/AI_Employee_Vault /path/to/venv/bin/python watchdog_process.py >> /tmp/ai-employee-watchdog.log 2>&1
+
+# Daily plan pass at 08:00
+0 8 * * * /usr/bin/env bash /path/to/FTE/scripts/run_silver_plan_pass.sh >> /tmp/ai-employee-plan.log 2>&1
+
+# Optional: Gmail watcher (long poll)
+# @reboot cd /path/to/FTE/watchers && AI_EMPLOYEE_VAULT=... /path/to/venv/bin/python gmail_watcher.py --credentials /secure/credentials.json >> /tmp/gmail-watcher.log 2>&1

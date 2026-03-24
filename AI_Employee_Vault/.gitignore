@@ -1,0 +1,2 @@
+# Local watcher state (processed Gmail ids, etc.)
+.watcher_state/

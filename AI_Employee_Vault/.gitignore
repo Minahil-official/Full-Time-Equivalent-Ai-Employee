@@ -1,2 +1,6 @@
 # Local watcher state (processed Gmail ids, etc.)
 .watcher_state/
+
+# Machine audit streams (may contain operational metadata)
+Logs/*.jsonl
+Logs/*.log

@@ -1,0 +1,5 @@
+# Gold tier — same base + Silver as needed (Playwright not required for Odoo/Meta/X).
+# Install with: pip install -r requirements.txt -r requirements-silver.txt
+# (Silver file pulls Playwright-related deps if you use WhatsApp/LinkedIn.)
+#
+# Odoo watcher uses only the Python standard library (xmlrpc.client).

@@ -2,6 +2,8 @@
 
 Stdio MCP server for Claude Code: sends email over **SMTP** using [nodemailer](https://nodemailer.com/). Supports **dry run** and **vault-based approval** files.
 
+For **email + Odoo together**, see `../README.md` and `../../docs/MULTI_MCP.md` (Gold).
+
 ## Install
 
 ```bash

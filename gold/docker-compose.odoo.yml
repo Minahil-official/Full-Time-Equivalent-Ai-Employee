@@ -1,0 +1,32 @@
+# Odoo Community (Gold) — local accounting sandbox.
+# Usage: docker compose -f gold/docker-compose.odoo.yml up -d
+# Then create database at http://localhost:8069 and install Accounting app.
+#
+# Default credentials are set for **dev only** — change before exposing to a network.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo_dev_change_me
+      POSTGRES_DB: postgres
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:17.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo_dev_change_me
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:

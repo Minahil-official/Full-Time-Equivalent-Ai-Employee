@@ -1,0 +1,6 @@
+# Gold — add to your user crontab (adjust paths).
+# Weekly audit stub: Sunday 18:00
+0 18 * * 0 cd /path/to/FTE && VAULT_PATH=/path/to/FTE/AI_Employee_Vault ./scripts/run_gold_weekly_audit.sh >>/path/to/FTE/logs/gold-audit.log 2>&1
+
+# Monday CEO briefing stub: Monday 07:30
+30 7 * * 1 cd /path/to/FTE && VAULT_PATH=/path/to/FTE/AI_Employee_Vault ./scripts/run_gold_ceo_briefing.sh >>/path/to/FTE/logs/gold-briefing.log 2>&1

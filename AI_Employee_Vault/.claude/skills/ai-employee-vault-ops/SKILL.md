@@ -1,9 +1,9 @@
 ---
 name: ai-employee-vault-ops
-description: Operate the Personal AI Employee Obsidian vault—triage Needs_Action, update Dashboard.md, move completed work to Done, HITL folders, and social queues; follow Company_Handbook.md. Use when the user asks to process the vault, clear the inbox queue, refresh the dashboard, or handle tasks in Inbox, Needs_Action, Done, or Silver folders.
+description: Operate the Personal AI Employee Obsidian vault—triage Needs_Action, update Dashboard.md, move completed work to Done, HITL folders, and social queues; follow Company_Handbook.md. Use when the user asks to process the vault, clear the inbox queue, refresh the dashboard, or handle tasks in Inbox, Needs_Action, Done, or Silver/Gold folders.
 ---
 
-# AI Employee vault operations (Bronze + Silver)
+# AI Employee vault operations (Bronze + Silver + Gold)
 
 ## Before you act
 
@@ -41,6 +41,11 @@ Sensitive sends and posts: use **`ai-employee-hitl`** — `Pending_Approval/` �
 ## LinkedIn (Silver)
 
 Drafts and moves between `Social/LinkedIn_Queue/`, `LinkedIn_Approved/`, and archives — see **`ai-employee-linkedin-queue`**.
+
+## Gold extensions
+
+- Route items to **`Needs_Action/Personal/`** vs **`Needs_Action/Business/`** when domain is clear — skill **`ai-employee-gold-cross-domain`**.
+- Meta/X queues, Odoo, audits, briefings, MCP stack — see skills prefixed **`ai-employee-gold-*`**.
 
 ## Safety
 

@@ -1,6 +1,6 @@
 ---
 type: dashboard
-last_updated: 2026-03-20
+last_updated: 2026-03-25
 status: active
 ---
 
@@ -18,6 +18,11 @@ status: active
 | Pending_Approval | — | HITL — awaiting your decision |
 | Approved | — | Cleared for automation (email MCP, etc.) |
 | Social / LinkedIn | — | Queue → Approved → Posted |
+| Social / Meta (FB/IG) | — | Meta_Queue → Meta_Approved → Meta_Posted |
+| Social / X | — | X_Queue → X_Approved → X_Posted |
+| Personal vs Business | — | `Needs_Action/Personal` & `Business`; see handbook |
+| Odoo / Accounting | — | `Odoo/README.md` + local compose |
+| Audits / Briefings | — | `Audits/`, `Briefings/` (Gold) |
 
 ## Pending actions (summary)
 
@@ -43,6 +48,16 @@ status: active
 ## Silver: plans
 
 - Open `Plans/` — one `Plan.md` (or `PLAN_*.md`) per multi-step `Needs_Action` thread when the plan-loop skill runs.
+
+## Gold: weekly audit & CEO briefing
+
+- **Weekly audit:** `Audits/WEEKLY_AUDIT_LOG/` + `Audits/AUDIT_INDEX.md` (script: `scripts/run_gold_weekly_audit.ps1`).
+- **Monday CEO briefing:** `Briefings/` (scheduler: `AIEmployee_MondayCEOBriefing`).
+- **Ralph loop:** `Plans/RALPH_LOOP.md` + `scripts/run_gold_ralph_loop.ps1`.
+
+## Gold: audit trail
+
+- Structured events: `Logs/audit.jsonl` (see skill `ai-employee-gold-audit-log`).
 
 ---
 

@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "ai-employee-email": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "REPLACE_WITH_ABSOLUTE_PATH_TO_REPO/mcp-servers/email-mcp/src/index.ts"
+      ],
+      "env": {
+        "AI_EMPLOYEE_VAULT": "REPLACE_WITH_ABSOLUTE_PATH_TO_REPO/AI_Employee_Vault",
+        "SMTP_HOST": "smtp.example.com",
+        "SMTP_PORT": "587",
+        "SMTP_USER": "you@example.com",
+        "SMTP_PASS": "use-app-password-or-secret",
+        "EMAIL_FROM": "you@example.com",
+        "EMAIL_REQUIRE_APPROVAL": "true",
+        "DRY_RUN": "true"
+      }
+    },
+    "ai-employee-odoo": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "REPLACE_WITH_ABSOLUTE_PATH_TO_REPO/mcp-servers/odoo-mcp/src/index.ts"
+      ],
+      "env": {
+        "ODOO_URL": "http://localhost:8069",
+        "ODOO_DB": "your_db_name",
+        "ODOO_USER": "api.user@example.com",
+        "ODOO_PASSWORD": "use-api-key-or-password"
+      }
+    }
+  }
+}

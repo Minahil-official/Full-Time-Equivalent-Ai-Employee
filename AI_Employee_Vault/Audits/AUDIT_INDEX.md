@@ -10,3 +10,5 @@ last_updated: 2026-03-25
 | — | *(none yet)* | Run `scripts/run_gold_weekly_audit.ps1` |
 
 *Append a row after each weekly run.*
+
+| 2026-03-23 | `Audits/WEEKLY_AUDIT_LOG/AUDIT_2026-03-23.md` | *(fill summary)* |

@@ -1,3 +1,6 @@
-2026/03/25-16:27:14.568 7db0 Reusing MANIFEST C:\Users\User\Desktop\shortcut\FTE\whatsapp_session\Default\Local Storage\leveldb/MANIFEST-000001
-2026/03/25-16:27:14.576 7db0 Recovering log #4
-2026/03/25-16:27:14.579 7db0 Reusing old log C:\Users\User\Desktop\shortcut\FTE\whatsapp_session\Default\Local Storage\leveldb/000004.log 
+2026/04/11-16:12:13.539 11bc Reusing MANIFEST C:\Users\User\Desktop\shortcut\FTE\whatsapp_session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/04/11-16:12:13.546 11bc Recovering log #10
+2026/04/11-16:12:13.549 11bc Reusing old log C:\Users\User\Desktop\shortcut\FTE\whatsapp_session\Default\Local Storage\leveldb/000010.log 
+2026/04/11-16:42:14.597 3b54 Level-0 table #14: started
+2026/04/11-16:42:14.615 3b54 Level-0 table #14: 15908 bytes OK
+2026/04/11-16:42:14.624 3b54 Delete type=0 #10

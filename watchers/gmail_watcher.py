@@ -168,6 +168,16 @@ def _refresh_credentials_with_retry(creds: Any, *, timeout_sec: float, max_attem
     raise last_exc
 
 
+def _is_invalid_grant_refresh_error(exc: BaseException) -> bool:
+    """
+    Return True when Google rejects refresh token as expired/revoked.
+    """
+    text = str(exc).lower()
+    return "invalid_grant" in text and (
+        "expired or revoked" in text or "token has been expired or revoked" in text
+    )
+
+
 def _collect_header_map(payload: dict[str, Any]) -> dict[str, str]:
     """Merge headers from the root part and all nested MIME parts (multipart emails)."""
 
@@ -234,17 +244,42 @@ class GmailWatcher(BaseWatcher):
         payload = {"ids": sorted(self.processed_ids)}
         self._state_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
+    def _write_latest_email_pointer(self, filepath: Path) -> None:
+        latest_path = self.needs_action / "EMAIL_LATEST.md"
+        local_now = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+        content = (
+            "# Latest Email File\n\n"
+            f"- Updated: {local_now}\n"
+            f"- File: `{filepath.name}`\n"
+        )
+        latest_path.write_text(content, encoding="utf-8")
+
     def _authorize(self, Credentials: Any, InstalledAppFlow: Any, creds_path: Path) -> Any:
         creds: Any = None
         if self._token_path.is_file():
+            logger.info("Using Gmail token file: %s", self._token_path)
             creds = Credentials.from_authorized_user_file(str(self._token_path), SCOPES)
         if not creds or not creds.valid:
             if creds and creds.expired and creds.refresh_token:
-                _refresh_credentials_with_retry(
-                    creds,
-                    timeout_sec=float(OAUTH_HTTP_TIMEOUT_SEC),
-                    max_attempts=OAUTH_FETCH_RETRIES,
-                )
+                try:
+                    _refresh_credentials_with_retry(
+                        creds,
+                        timeout_sec=float(OAUTH_HTTP_TIMEOUT_SEC),
+                        max_attempts=OAUTH_FETCH_RETRIES,
+                    )
+                except Exception as exc:
+                    if not _is_invalid_grant_refresh_error(exc):
+                        raise
+                    logger.warning(
+                        "Saved Gmail refresh token is expired/revoked at %s. Re-running browser authorization.",
+                        self._token_path,
+                    )
+                    flow = InstalledAppFlow.from_client_secrets_file(str(creds_path), SCOPES)
+                    creds = _run_local_server_with_retry(
+                        flow,
+                        timeout_seconds=OAUTH_HTTP_TIMEOUT_SEC,
+                        max_attempts=OAUTH_FETCH_RETRIES,
+                    )
             else:
                 flow = InstalledAppFlow.from_client_secrets_file(str(creds_path), SCOPES)
                 creds = _run_local_server_with_retry(
@@ -304,8 +339,11 @@ gmail_message_id: {message_id}
 - [ ] Forward to relevant party
 - [ ] Archive after processing
 """
-        filepath = self.needs_action / f"EMAIL_{message_id}.md"
+        # Prefix with local timestamp so newest emails are obvious in file explorer.
+        local_timestamp = datetime.now().astimezone().strftime("%Y-%m-%d_%H-%M-%S")
+        filepath = self.needs_action / f"EMAIL_{local_timestamp}_{message_id}.md"
         filepath.write_text(content, encoding="utf-8")
+        self._write_latest_email_pointer(filepath)
         self.processed_ids.add(message_id)
         self._save_processed_ids()
         logger.info("Wrote %s", filepath.name)

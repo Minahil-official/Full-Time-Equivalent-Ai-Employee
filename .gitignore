@@ -11,7 +11,9 @@ __pycache__/
 **/credentials.json
 **/token.json
 .venv
+example.env
 # Node (email MCP)
 node_modules/
 mcp-servers/*/node_modules/
+
 
